@@ -1,0 +1,237 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* mock mortgage panel (24 loans x 4 periods) standing in for the private d.mortgage2 table */
+4          libname d '';
+NOTE: Libref D was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_a089c705e5fd4ff487d52c654b473e16
+5          /* mock mortgage panel: 24 loans x 4 periods, shaped like the columns the scripts read */
+6          data d.mortgage2;
+7            do id=1 to 24;
+8              re_co = (mod(id,5)=0); re_pu = (mod(id,7)=0); re_sf = (mod(id,2)=0);
+9              inv = (mod(id,6)=0);
+10             fico = 560 + mod(id*37,220);
+11             ltv0 = 60 + mod(id*13,45);
+12             rate0 = 3 + mod(id*7,50)/10;
+13             bal0 = 100000 + mod(id*41113,900000);
+14             hpi0 = 90 + mod(id,10);
+15             do time=1 to 4;
+16               mat_time = 20 + time + mod(id,9);
+17               balance_time = bal0 * (1 - 0.02*time) + mod(id*time*977,5000);
+18               LTV_time = ltv0 + 3*time - mod(id,4);
+19               interest_rate_time = rate0 + 0.1*time;
+20               hpi_time = hpi0 + 2*time;
+21               gdp_time = 1.5 + 0.3*time - mod(id,3)/10;
+22               uer_time = 5 + 0.4*time + mod(id,4)/10;
+23               REtype_CO_orig_time = re_co;
+24               REtype_PU_orig_time = re_pu;
+25               REtype_SF_orig_time = re_sf;
+26               investor_orig_time = inv;
+27               balance_orig_time = bal0;
+28               FICO_orig_time = fico;
+29               LTV_orig_time = ltv0;
+30               Interest_Rate_orig_time = rate0;
+31               hpi_orig_time = hpi0;
+32               spx_index = 1000 + 25*time + mod(id,5);
+33               spx_index_lag1 = spx_index - 20; spx_index_lag2 = spx_index - 41; spx_index_lag3 = spx_index - 58;
+34               vix_index = 15 + time + mod(id,4);
+35               vix_index_lag1 = vix_index - 1; vix_index_lag2 = vix_index - 3; vix_index_lag3 = vix_index - 2;
+36               cpi_index = 200 + 2*time + mod(id,3)/5;
+37               cpi_index_lag1 = cpi_index - 1.5; cpi_index_lag2 = cpi_index - 2.8; cpi_index_lag3 = cpi_index - 4.4;
+38               fed_funds_rate = 1 + 0.25*time + mod(id,3)/20;
+39               fed_funds_rate_lag1 = fed_funds_rate - 0.2; fed_funds_rate_lag2 = fed_funds_rate - 0.5; fed_funds_rate_lag3 = fed_funds_rate - 0.6;
+40               ism = 50 + time + mod(id,5)/2;
+41               ism_lag1 = ism - 0.8; ism_lag2 = ism - 1.9; ism_lag3 = ism - 3.1;
+42               cpr = 5 + mod(id*time,7)/3;
+43               cpr_lag1 = cpr - 0.4; cpr_lag2 = cpr - 0.5; cpr_lag3 = cpr - 1.2;
+44               default_time = ((LTV_time + 4*mod(id*7+time*3,11) + 0.5*(uer_time-5)*10) > 118);
+45               output;
+46             end;
+47           end;
+48           drop re_co re_pu re_sf inv fico ltv0 rate0 bal0 hpi0;
+49         run;
+
+NOTE: The data set D.MORTGAGE2 has 96 observations and 43 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+50
+51         libname d '';
+NOTE: Libref D was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_a089c705e5fd4ff487d52c654b473e16
+52
+53         data mortgage2;
+54         set d.mortgage2;
+55         run;
+
+NOTE: There were 96 observations read from the data set D.MORTGAGE2.
+NOTE: The data set WORK.MORTGAGE2 has 96 observations and 43 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+56
+57         proc surveyselect data=mortgage2 samprate=0.8 outall seed=12345 out=mortgage3;
+58         samplingunit id;
+59         run;
+NOTE: The data set WORK.MORTGAGE3 has 96 observations and 45 variables.
+NOTE: PROCEDURE SURVEYSELECT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+60
+61         /* Creates training and testing samples */
+62
+63         data train;
+64         set mortgage3;
+65         where selected=1;
+66         run;
+
+NOTE: There were 80 observations read from the data set WORK.MORTGAGE3.
+      WHERE selected=1;
+NOTE: The data set WORK.TRAIN has 80 observations and 45 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+67
+68         data test;
+69         set mortgage3;
+70         where selected=0;
+71         run;
+
+NOTE: There were 16 observations read from the data set WORK.MORTGAGE3.
+      WHERE selected=0;
+NOTE: The data set WORK.TEST has 16 observations and 45 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+72
+73
+74         /* linear regression model */
+75
+76         proc reg data=train;
+77         model default_time = mat_time balance_time LTV_time interest_rate_time hpi_time gdp_time uer_time REtype_CO_orig_time REtype_PU_orig_time REtype_SF_orig_time investor_orig_time FICO_orig_time LTV_orig_time Interest_Rate_orig_time hpi_orig_time spx_index spx_index_lag1 spx_index_lag2 spx_index_lag3 vix_index vix_index_lag1 vix_index_lag2 vix_index_lag3 cpi_index cpi_index_lag1 cpi_index_lag2 cpi_index_lag3 fed_funds_rate fed_funds_rate_lag1 fed_funds_rate_lag2 fed_funds_rate_lag3 ism ism_lag1 ism_lag2 ism_lag3 cpr cpr_lag1 cpr_lag2 cpr_lag3/
+78         selection=stepwise slentry=0.05 slstay=0.01;
+79         store out=model_linear;
+80         run;
+81
+82         /* cloglog model */
+83
+84         proc logistic data=train descending;
+NOTE: The REG procedure generated the model item store WORK.MODEL_LINEAR.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+85         model default_time = mat_time balance_time LTV_time interest_rate_time hpi_time gdp_time uer_time REtype_CO_orig_time REtype_PU_orig_time REtype_SF_orig_time investor_orig_time FICO_orig_time LTV_orig_time Interest_Rate_orig_time hpi_orig_time spx_index spx_index_lag1 spx_index_lag2 spx_index_lag3 vix_index vix_index_lag1 vix_index_lag2 vix_index_lag3 cpi_index cpi_index_lag1 cpi_index_lag2 cpi_index_lag3 fed_funds_rate fed_funds_rate_lag1 fed_funds_rate_lag2 fed_funds_rate_lag3 ism ism_lag1 ism_lag2 ism_lag3 cpr cpr_lag1 cpr_lag2 cpr_lag3/
+86         link=cloglog selection=stepwise slentry=0.05 slstay=0.01;
+87         store out=model_cloglog;
+88         run;
+NOTE: PROC LOGISTIC is modeling the probability that default_time=1.
+NOTE: Convergence criterion (GCONV=1E-8) satisfied in Step 0.
+NOTE: Convergence criterion (GCONV=1E-8) satisfied in Step 1.
+NOTE: The LOGISTIC procedure generated the model item store WORK.MODEL_CLOGLOG.
+NOTE: There were 80 observations read from the data set WORK.TRAIN.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+89
+90         /* logistic model */
+91
+92         proc logistic data=train descending;
+93         model default_time = mat_time balance_time LTV_time interest_rate_time hpi_time gdp_time uer_time REtype_CO_orig_time REtype_PU_orig_time REtype_SF_orig_time investor_orig_time FICO_orig_time LTV_orig_time Interest_Rate_orig_time hpi_orig_time spx_index spx_index_lag1 spx_index_lag2 spx_index_lag3 vix_index vix_index_lag1 vix_index_lag2 vix_index_lag3 cpi_index cpi_index_lag1 cpi_index_lag2 cpi_index_lag3 fed_funds_rate fed_funds_rate_lag1 fed_funds_rate_lag2 fed_funds_rate_lag3 ism ism_lag1 ism_lag2 ism_lag3 cpr cpr_lag1 cpr_lag2 cpr_lag3/
+94         selection=stepwise slentry=0.05 slstay=0.01;
+95         store out=model_logistic;
+96         run;
+NOTE: PROC LOGISTIC is modeling the probability that default_time=1.
+NOTE: Convergence criterion (GCONV=1E-8) satisfied in Step 0.
+NOTE: Convergence criterion (GCONV=1E-8) satisfied in Step 1.
+NOTE: The LOGISTIC procedure generated the model item store WORK.MODEL_LOGISTIC.
+NOTE: There were 80 observations read from the data set WORK.TRAIN.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+97
+98         /* probit model */
+99
+100        proc logistic data=train descending;
+101        model default_time = mat_time balance_time LTV_time interest_rate_time hpi_time gdp_time uer_time REtype_CO_orig_time REtype_PU_orig_time REtype_SF_orig_time investor_orig_time FICO_orig_time LTV_orig_time Interest_Rate_orig_time hpi_orig_time spx_index spx_index_lag1 spx_index_lag2 spx_index_lag3 vix_index vix_index_lag1 vix_index_lag2 vix_index_lag3 cpi_index cpi_index_lag1 cpi_index_lag2 cpi_index_lag3 fed_funds_rate fed_funds_rate_lag1 fed_funds_rate_lag2 fed_funds_rate_lag3 ism ism_lag1 ism_lag2 ism_lag3 cpr cpr_lag1 cpr_lag2 cpr_lag3/
+102        link=probit selection=stepwise slentry=0.05 slstay=0.01;
+103        store out=model_probit;
+104        run;
+NOTE: PROC LOGISTIC is modeling the probability that default_time=1.
+NOTE: Convergence criterion (GCONV=1E-8) satisfied in Step 0.
+NOTE: Convergence criterion (GCONV=1E-8) satisfied in Step 1.
+NOTE: The LOGISTIC procedure generated the model item store WORK.MODEL_PROBIT.
+NOTE: There were 80 observations read from the data set WORK.TRAIN.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+105
+106        proc plm source=model_linear;
+107        	score data=test out=testlinear;
+108        run;
+NOTE: PROC PLM: loaded 5 fit statistic(s) from item store.
+NOTE: PROCEDURE PLM used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+109
+110        proc plm source=model_linear;
+111        	score data=train out=trainlinear;
+112        run;
+NOTE: PROC PLM: loaded 5 fit statistic(s) from item store.
+NOTE: PROCEDURE PLM used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+113
+114        proc plm source=model_cloglog;
+115        	score data=test out=testcloglog;
+116        run;
+NOTE: PROC PLM: loaded 4 fit statistic(s) from item store.
+NOTE: PROCEDURE PLM used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+117
+118        proc plm source=model_logistic;
+119        	score data=test out=testlogistic;
+120        run;
+NOTE: PROC PLM: loaded 4 fit statistic(s) from item store.
+NOTE: PROCEDURE PLM used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+121
+122        proc plm source=model_probit;
+123        	score data=test out=testprobit;
+124        run;
+NOTE: PROC PLM: loaded 4 fit statistic(s) from item store.
+NOTE: PROCEDURE PLM used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+125

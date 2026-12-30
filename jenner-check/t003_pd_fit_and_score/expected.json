@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-30T04:30:00Z",
+  "_captured_run_id": "r_a089c705e5fd4ff487d52c654b473e16",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Libref D was successfully assigned as follows:",
+    "NOTE: The data set D.MORTGAGE2 has 96 observations and 43 variables.",
+    "NOTE: Libref D was successfully assigned as follows:",
+    "NOTE: There were 96 observations read from the data set D.MORTGAGE2."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

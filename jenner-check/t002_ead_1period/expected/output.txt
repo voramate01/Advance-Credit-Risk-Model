@@ -1,0 +1,41 @@
+                                                   The Jenner System            04:26 Wednesday, December 30, 2026     1
+
+                                                  The MEANS Procedure
+
+                                Variable        1st Pctl       50th Pctl       99th Pctl
+                                --------------------------------------------------------
+                                CCF          -18.4678591      -0.6019927      -0.0263604
+                                CEQ           -0.0535547      -0.0203764      -0.0015331
+                                LCF            0.9203659       0.9457871       0.9939425
+                                UACF           0.9455133       0.9792839       0.9983723
+                                --------------------------------------------------------
+
+                                                   The Jenner System            04:26 Wednesday, December 30, 2026     2
+
+                                                  The MEANS Procedure
+
+                     Variable     N            Mean         Std Dev         Minimum         Maximum
+                     ------------------------------------------------------------------------------
+                     CCF         33      -0.7677541       0.6293110      -2.0375447      -0.0263604
+                     CEQ         33      -0.0177565       0.0063873      -0.0236966      -0.0015331
+                     LCF         33       0.9472113       0.0184149       0.9203659       0.9828957
+                     UACF        33       0.9807408       0.0078132       0.9624026       0.9983723
+                     CCF_t       33      -0.5161101       0.3219487      -1.1110495      -0.0260189
+                     CEQ_t       33      -0.0355179       0.0127774      -0.0474021      -0.0030661
+                     LCF_t       33       2.9590345       0.4287178       2.4473295       4.0511731
+                     UACF_t      33      -0.0194778       0.0079543      -0.0383224      -0.0016290
+                     ------------------------------------------------------------------------------
+
+                                                   The Jenner System            04:26 Wednesday, December 30, 2026     3
+
+                                               The SURVEYSELECT Procedure
+
+                                     Selection Method        Simple Random Sampling
+                                     Sampling Unit Variable  id                    
+
+                                            Input Data Set         MORTGAGE2
+                                            Random Number Seed     12345    
+                                            Sampling Rate          0.8      
+                                            Selection Probability  0.833333 
+                                            Sampling Weight        1.2      
+                                            Output Data Set        MORTGAGE3

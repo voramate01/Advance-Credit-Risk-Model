@@ -1,0 +1,576 @@
+                                                   The Jenner System            04:26 Wednesday, December 30, 2026     1
+
+                                                  The MEANS Procedure
+
+      Variable                         Mean        Median          Mode       Std Dev      1st Pctl     99th Pctl
+      -----------------------------------------------------------------------------------------------------------
+      mat_time                      26.3750       26.0000       25.0000        2.6646       21.0000       32.0000
+      balance_time              478904.3750   469364.6300         .       257279.7216    97103.1200   944622.5400
+      LTV_time                      87.8750       88.0000       70.0000       13.5672       61.0000      114.0000
+      interest_rate_time             5.7500        5.6000        4.5000        1.4408        3.5000        8.3000
+      balance_orig_time         501412.5000   490573.5000   104486.0000   270591.0478   104486.0000   963373.0000
+      Interest_Rate_orig_time        5.5000        5.3500        3.4000        1.4364        3.4000        7.9000
+      FICO_orig_time               655.8333      655.5000      562.0000       63.0733      562.0000      751.0000
+      LTV_orig_time                 81.8750       81.5000       61.0000       12.9137       61.0000      102.0000
+      -----------------------------------------------------------------------------------------------------------
+
+                                  Variable                      Minimum       Maximum
+                                  ---------------------------------------------------
+                                  mat_time                      21.0000       32.0000
+                                  balance_time               97103.1200   944622.5400
+                                  LTV_time                      61.0000      114.0000
+                                  interest_rate_time             3.5000        8.3000
+                                  balance_orig_time         104486.0000   963373.0000
+                                  Interest_Rate_orig_time        3.4000        7.9000
+                                  FICO_orig_time               562.0000      751.0000
+                                  LTV_orig_time                 61.0000      102.0000
+                                  ---------------------------------------------------
+
+                                                   The Jenner System            04:26 Wednesday, December 30, 2026     2
+
+                                                The UNIVARIATE Procedure
+                                                  Variable:  mat_time
+
+                                                        Moments
+
+                            N                          96    Sum Weights                 96
+                            Mean                   26.375    Sum Observations          2532
+                            Std Deviation      2.66458252    Variance                   7.1
+                            Skewness           0.05689509    Kurtosis            -0.7556483
+                            Uncorrected SS          67456    Corrected SS             674.5
+                            Coeff Variation    10.1026825    Std Error Mean      0.27195281
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     26.37500     Std Deviation            2.66458
+                                 Median   26.00000     Variance                 7.10000
+                                 Mode     25.00000     Range                   11.00000
+                                                       Interquartile Range      4.00000
+
+                        Note: The mode displayed is the smallest of 3 modes with a count of 12.
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  96.98374    Pr > |t|    <.0001
+                                    Sign           M        48    Pr >= |M|   <.0001
+                                    Signed Rank    S      2328    Pr >= |S|   <.0001
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                 Level         Quantile
+
+                                                 100% Max            32
+                                                 99%                 32
+                                                 95%                 31
+                                                 90%                 30
+                                                 75% Q3              28
+                                                 50% Median          26
+                                                 25% Q1              24
+                                                 10%                 23
+                                                 5%                  22
+                                                 1%                  21
+                                                 0% Min              21
+
+
+                                                  Extreme Observations
+ 
+                                          ----Lowest----        ----Highest---
+ 
+                                          Value      Obs        Value      Obs
+
+                                             21       69           31       31
+                                             21       33           31       64
+                                             22       73           31       67
+                                             22       70           32       32
+                                             22       37           32       68
+
+
+                                                   The Jenner System            04:26 Wednesday, December 30, 2026     3
+
+                                                The UNIVARIATE Procedure
+                                                Variable:  balance_time
+
+                                                        Moments
+
+                            N                          96    Sum Weights                 96
+                            Mean               478904.375    Sum Observations      45974820
+                            Std Deviation      257279.722    Variance            6.61929E10
+                            Skewness           0.14151122    Kurtosis            -1.2818614
+                            Uncorrected SS     2.83059E13    Corrected SS        6.28832E12
+                            Coeff Variation    53.7225666    Std Error Mean      26258.5016
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     478904.4     Std Deviation             257280
+                                 Median   469364.6     Variance               6.6193E10
+                                 Mode           .      Range                     847519
+                                                       Interquartile Range       470498
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  18.23807    Pr > |t|    <.0001
+                                    Sign           M        48    Pr >= |M|   <.0001
+                                    Signed Rank    S      2328    Pr >= |S|   <.0001
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                Level          Quantile
+
+                                                100% Max       944622.5
+                                                99%            944622.5
+                                                95%            889449.6
+                                                90%            848027.1
+                                                75% Q3         703363.7
+                                                50% Median     469364.6
+                                                25% Q1         232865.5
+                                                10%            139276.1
+                                                5%             133732.0
+                                                1%              97103.1
+                                                0% Min          97103.1
+
+
+                                                  Extreme Observations
+ 
+                                       ------Lowest------        -----Highest----
+ 
+                                           Value      Obs          Value      Obs
+
+                                         97103.1       88         889450       78
+                                        102698.8       87         907122       83
+                                        103294.6       86         908355       77
+                                        103890.3       85         925872       82
+                                        133732.0        4         944623       81
+
+
+                                                   The Jenner System            04:26 Wednesday, December 30, 2026     4
+
+                                                The UNIVARIATE Procedure
+                                                  Variable:  LTV_time
+
+                                                        Moments
+
+                            N                          96    Sum Weights                 96
+                            Mean                   87.875    Sum Observations          8436
+                            Std Deviation      13.5671818    Variance            184.068421
+                            Skewness           -0.0315901    Kurtosis             -1.026175
+                            Uncorrected SS         758800    Corrected SS           17486.5
+                            Coeff Variation    15.4391827    Std Error Mean      1.38469469
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     87.87500     Std Deviation           13.56718
+                                 Median   88.00000     Variance               184.06842
+                                 Mode     70.00000     Range                   53.00000
+                                                       Interquartile Range     22.00000
+
+                         Note: The mode displayed is the smallest of 6 modes with a count of 3.
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  63.46164    Pr > |t|    <.0001
+                                    Sign           M        48    Pr >= |M|   <.0001
+                                    Signed Rank    S      2328    Pr >= |S|   <.0001
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                 Level         Quantile
+
+                                                 100% Max           114
+                                                 99%                114
+                                                 95%                109
+                                                 90%                106
+                                                 75% Q3              99
+                                                 50% Median          88
+                                                 25% Q1              77
+                                                 10%                 70
+                                                 5%                  66
+                                                 1%                  61
+                                                 0% Min              61
+
+
+                                                  Extreme Observations
+ 
+                                          ----Lowest----        ----Highest---
+ 
+                                          Value      Obs        Value      Obs
+
+                                             61       25          109       67
+                                             63       53          110       40
+                                             64       26          111       95
+                                             65       81          112       68
+                                             66       54          114       96
+
+
+                                                   The Jenner System            04:26 Wednesday, December 30, 2026     5
+
+                                                The UNIVARIATE Procedure
+                                             Variable:  interest_rate_time
+
+                                                        Moments
+
+                            N                          96    Sum Weights                 96
+                            Mean                     5.75    Sum Observations           552
+                            Std Deviation      1.44076003    Variance            2.07578947
+                            Skewness           0.18116544    Kurtosis            -1.2237032
+                            Uncorrected SS         3371.2    Corrected SS             197.2
+                            Coeff Variation    25.0566962    Std Error Mean      0.14704696
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     5.750000     Std Deviation            1.44076
+                                 Median   5.600000     Variance                 2.07579
+                                 Mode     4.500000     Range                    4.80000
+                                                       Interquartile Range      2.50000
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  39.10316    Pr > |t|    <.0001
+                                    Sign           M        48    Pr >= |M|   <.0001
+                                    Signed Rank    S      2328    Pr >= |S|   <.0001
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                 Level         Quantile
+
+                                                 100% Max           8.3
+                                                 99%                8.3
+                                                 95%                8.1
+                                                 90%                7.9
+                                                 75% Q3             7.0
+                                                 50% Median         5.6
+                                                 25% Q1             4.5
+                                                 10%                3.8
+                                                 5%                 3.7
+                                                 1%                 3.5
+                                                 0% Min             3.5
+
+
+                                                  Extreme Observations
+ 
+                                          ----Lowest----        ----Highest---
+ 
+                                          Value      Obs        Value      Obs
+
+                                            3.5       85          8.1       55
+                                            3.6       86          8.1       84
+                                            3.6       57          8.2       56
+                                            3.7       87          8.2       27
+                                            3.7       58          8.3       28
+
+
+                                                   The Jenner System            04:26 Wednesday, December 30, 2026     6
+
+                                                The UNIVARIATE Procedure
+                                              Variable:  balance_orig_time
+
+                                                        Moments
+
+                            N                          96    Sum Weights                 96
+                            Mean                 501412.5    Sum Observations      48135600
+                            Std Deviation      270591.048    Variance            7.32195E10
+                            Skewness           0.13560202    Kurtosis            -1.2923281
+                            Uncorrected SS     3.10916E13    Corrected SS        6.95585E12
+                            Coeff Variation    53.9657563    Std Error Mean      27617.0832
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     501412.5     Std Deviation             270591
+                                 Median   490573.5     Variance               7.3220E10
+                                 Mode     104486.0     Range                     858887
+                                                       Interquartile Range       493356
+
+                        Note: The mode displayed is the smallest of 24 modes with a count of 4.
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  18.15588    Pr > |t|    <.0001
+                                    Sign           M        48    Pr >= |M|   <.0001
+                                    Signed Rank    S      2328    Pr >= |S|   <.0001
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                 Level         Quantile
+
+                                                 100% Max        963373
+                                                 99%             963373
+                                                 95%             922260
+                                                 90%             881147
+                                                 75% Q3          737252
+                                                 50% Median      490574
+                                                 25% Q1          243896
+                                                 10%             145599
+                                                 5%              141113
+                                                 1%              104486
+                                                 0% Min          104486
+
+
+                                                  Extreme Observations
+ 
+                                        -----Lowest-----        -----Highest----
+ 
+                                          Value      Obs          Value      Obs
+
+                                         104486       88         922260       80
+                                         104486       87         963373       81
+                                         104486       86         963373       82
+                                         104486       85         963373       83
+                                         141113        4         963373       84
+
+
+                                                   The Jenner System            04:26 Wednesday, December 30, 2026     7
+
+                                                The UNIVARIATE Procedure
+                                           Variable:  Interest_Rate_orig_time
+
+                                                        Moments
+
+                            N                          96    Sum Weights                 96
+                            Mean                      5.5    Sum Observations           528
+                            Std Deviation      1.43636969    Variance            2.06315789
+                            Skewness           0.18283175    Kurtosis            -1.2394803
+                            Uncorrected SS           3100    Corrected SS               196
+                            Coeff Variation    26.1158126    Std Error Mean      0.14659887
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     5.500000     Std Deviation            1.43637
+                                 Median   5.350000     Variance                 2.06316
+                                 Mode     3.400000     Range                    4.50000
+                                                       Interquartile Range      2.50000
+
+                        Note: The mode displayed is the smallest of 24 modes with a count of 4.
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  37.51734    Pr > |t|    <.0001
+                                    Sign           M        48    Pr >= |M|   <.0001
+                                    Signed Rank    S      2328    Pr >= |S|   <.0001
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                 Level         Quantile
+
+                                                 100% Max          7.90
+                                                 99%               7.90
+                                                 95%               7.80
+                                                 90%               7.70
+                                                 75% Q3            6.75
+                                                 50% Median        5.35
+                                                 25% Q1            4.25
+                                                 10%               3.60
+                                                 5%                3.50
+                                                 1%                3.40
+                                                 0% Min            3.40
+
+
+                                                  Extreme Observations
+ 
+                                          ----Lowest----        ----Highest---
+ 
+                                          Value      Obs        Value      Obs
+
+                                            3.4       88          7.8       56
+                                            3.4       87          7.9       25
+                                            3.4       86          7.9       26
+                                            3.4       85          7.9       27
+                                            3.5       60          7.9       28
+
+
+                                                   The Jenner System            04:26 Wednesday, December 30, 2026     8
+
+                                                The UNIVARIATE Procedure
+                                               Variable:  FICO_orig_time
+
+                                                        Moments
+
+                            N                          96    Sum Weights                 96
+                            Mean               655.833333    Sum Observations         62960
+                            Std Deviation      63.0733352    Variance            3978.24561
+                            Skewness           0.01826455    Kurtosis            -1.2816441
+                            Uncorrected SS       41669200    Corrected SS        377933.333
+                            Coeff Variation     9.6172811    Std Error Mean      6.43739532
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     655.8333     Std Deviation           63.07334
+                                 Median   655.5000     Variance                    3978
+                                 Mode     562.0000     Range                  189.00000
+                                                       Interquartile Range    111.00000
+
+                        Note: The mode displayed is the smallest of 24 modes with a count of 4.
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  101.8787    Pr > |t|    <.0001
+                                    Sign           M        48    Pr >= |M|   <.0001
+                                    Signed Rank    S      2328    Pr >= |S|   <.0001
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                 Level         Quantile
+
+                                                 100% Max         751.0
+                                                 99%              751.0
+                                                 95%              749.0
+                                                 90%              747.0
+                                                 75% Q3           711.0
+                                                 50% Median       655.5
+                                                 25% Q1           600.0
+                                                 10%              566.0
+                                                 5%               564.0
+                                                 1%               562.0
+                                                 0% Min           562.0
+
+
+                                                  Extreme Observations
+ 
+                                          ----Lowest----        ----Highest---
+ 
+                                          Value      Obs        Value      Obs
+
+                                            562       24          749       68
+                                            562       23          751       89
+                                            562       22          751       90
+                                            562       21          751       91
+                                            564       48          751       92
+
+
+                                                   The Jenner System            04:26 Wednesday, December 30, 2026     9
+
+                                                The UNIVARIATE Procedure
+                                                Variable:  LTV_orig_time
+
+                                                        Moments
+
+                            N                          96    Sum Weights                 96
+                            Mean                    81.75    Sum Observations          7848
+                            Std Deviation      12.7262679    Variance            161.957895
+                            Skewness            -0.061478    Kurtosis            -1.2515628
+                            Uncorrected SS         656960    Corrected SS             15386
+                            Coeff Variation    15.5673002    Std Error Mean      1.29886928
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean      81.7500     Std Deviation           12.72627
+                                 Median    81.5000     Variance               161.95789
+                                 Mode     100.0000     Range                   39.00000
+                                                       Interquartile Range     22.50000
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  62.93936    Pr > |t|    <.0001
+                                    Sign           M        48    Pr >= |M|   <.0001
+                                    Signed Rank    S      2328    Pr >= |S|   <.0001
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                 Level         Quantile
+
+                                                 100% Max         100.0
+                                                 99%              100.0
+                                                 95%              100.0
+                                                 90%              100.0
+                                                 75% Q3            93.5
+                                                 50% Median        81.5
+                                                 25% Q1            71.0
+                                                 10%               63.0
+                                                 5%                62.0
+                                                 1%                61.0
+                                                 0% Min            61.0
+
+
+                                                  Extreme Observations
+ 
+                                          ----Lowest----        ----Highest---
+ 
+                                          Value      Obs        Value      Obs
+
+                                             61       28          100       68
+                                             61       27          100       93
+                                             61       26          100       94
+                                             61       25          100       95
+                                             62       56          100       96
+
+                                                   The Jenner System            04:26 Wednesday, December 30, 2026    10
+
+                                                   The FREQ Procedure
+
+                                                                        Cumulative    Cumulative
+                        REtype_CO_orig_time    Frequency     Percent     Frequency      Percent
+                        ------------------------------------------------------------------------
+                                          0          80       83.33            80        83.33
+                                          1          16       16.67            96       100.00
+
+                                                                        Cumulative    Cumulative
+                        REtype_PU_orig_time    Frequency     Percent     Frequency      Percent
+                        ------------------------------------------------------------------------
+                                          0          84       87.50            84        87.50
+                                          1          12       12.50            96       100.00
+
+                                                                        Cumulative    Cumulative
+                        REtype_SF_orig_time    Frequency     Percent     Frequency      Percent
+                        ------------------------------------------------------------------------
+                                          0          48       50.00            48        50.00
+                                          1          48       50.00            96       100.00
+
+                                                                       Cumulative    Cumulative
+                        investor_orig_time    Frequency     Percent     Frequency      Percent
+                        -----------------------------------------------------------------------
+                                         0          80       83.33            80        83.33
+                                         1          16       16.67            96       100.00
