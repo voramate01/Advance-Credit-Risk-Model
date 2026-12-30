@@ -1,0 +1,505 @@
+                                                   The Jenner System            04:26 Wednesday, December 30, 2026     1
+
+                                               The SURVEYSELECT Procedure
+
+                                     Selection Method        Simple Random Sampling
+                                     Sampling Unit Variable  id                    
+
+                                            Input Data Set         MORTGAGE2
+                                            Random Number Seed     12345    
+                                            Sampling Rate          0.8      
+                                            Selection Probability  0.833333 
+                                            Sampling Weight        1.2      
+                                            Output Data Set        MORTGAGE3
+                                                   The Jenner System            04:26 Wednesday, December 30, 2026     2
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                            Dependent Variable: default_time                                            
+
+                                         Number of Observations Read        80
+                                         Number of Observations Used        80
+
+                                               Stepwise Selection: Step 1
+                                                            
+                                                            
+                            Variable LTV_time Entered: R-Square = 0.3557 and C(p) = -31.8226
+
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   1   6.75456   6.75456     43.07    <.0001
+                           Error                  78  12.23294   0.15683                    
+                           Corrected Total        79  18.98750                              
+
+                                        Parameter  Standard                                
+                             Variable    Estimate     Error  Type II SS   F Value    Pr > F
+                             ---------  ---------  --------  ----------  --------  --------
+                             Intercept   -1.54738   0.29814     4.22471     26.94    <.0001
+                             LTV_time     0.02189   0.00334     6.75456     43.07    <.0001
+
+                                            Bounds on condition number: 1, 1
+------------------------------------------------------------------------------------------------------------------------
+
+
+                                                            
+                          All variables left in the model are significant at the 0.0100 level.
+
+
+                     No other variable met the 0.0500 significance level for entry into the model.
+
+
+                                             Summary of Stepwise Selection                              
+
+                          Variable  Variable    Number   Partial     Model                              
+                    Step  Entered   Removed    Vars In  R-Square  R-Square      C(p)   F Value    Pr > F
+                --------  --------  --------  --------  --------  --------  --------  --------  --------
+                       1  LTV_time                   1    0.3557    0.3557  -31.8226     43.07    <.0001
+
+                                                   The Jenner System            04:26 Wednesday, December 30, 2026     3
+
+                                                 The LOGISTIC Procedure
+
+                                                   Model Information             
+
+                                      Data Set                   WORK.TRAIN      
+                                      Response Variable          default_time    
+                                      Number of Response Levels  2               
+                                      Model                      binary cloglog  
+                                      Optimization Technique     Fisher's scoring
+
+
+                                           Number of Observations Read     80
+                                           Number of Observations Used     80
+
+
+                                                    Response Profile        
+
+                                            Ordered                    Total
+                                              Value  default_time  Frequency
+
+                                                  1             1         31
+                                                  2             0         49
+
+                                         Probability modeled is default_time=1.
+
+
+                                              Stepwise Selection Procedure
+
+
+                                              Step  0. Intercept entered:
+
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                   -2 Log L = 106.819
+
+
+                                               Residual Chi-Square Test   
+
+                                             Chi-Square     DF  Pr > ChiSq
+                                             ----------  -----  ----------
+                                                33.3327     15      0.0042
+
+
+                                           Step  1. Effect LTV_time entered:
+
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                  Model Fit Statistics      
+
+                                                                   Intercept
+                                                       Intercept         and
+                                            Criterion       Only  Covariates
+                                            ---------  ---------  ----------
+                                            AIC          108.819      77.840
+                                            SC           111.201      82.604
+                                            -2 Log L     106.819      73.840
+
+
+                                        Testing Global Null Hypothesis: BETA=0     
+
+                                    Test              Chi-Square     DF  Pr > ChiSq
+                                    ----------------  ----------  -----  ----------
+                                    Likelihood Ratio     32.9786      1      <.0001
+                                    Score                28.4590      1      <.0001
+                                    Wald                 22.8873      1      <.0001
+
+
+                                               Residual Chi-Square Test   
+
+                                             Chi-Square     DF  Pr > ChiSq
+                                             ----------  -----  ----------
+                                                 7.7340     14      0.9027
+
+
+                                 NOTE: No effects for the model in Step 1 are removed.
+
+
+                NOTE: No (additional) effects met the 0.05 significance level for entry into the model.
+
+
+                                             Summary of Stepwise Selection                       
+
+                                  Effect               Number       Score        Wald
+                       Step  Entered   Removed     DF      In  Chi-Square  Chi-Square  Pr > ChiSq
+                      -----  --------  -------  -----  ------  ----------  ----------  ----------
+                          1  LTV_time               1       1     28.4590                  <.0001
+
+
+                                        Analysis of Maximum Likelihood Estimates          
+
+                                                          Standard        Wald            
+                              Parameter     DF  Estimate     Error  Chi-Square  Pr > ChiSq
+                              ---------  -----  --------  --------  ----------  ----------
+                              Intercept      1   -9.4717    1.9315     24.0480      <.0001
+                              LTV_time       1    0.0953    0.0199     22.8873      <.0001
+
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant   85.1  Somers' D  0.708
+                             Percent Discordant   14.3  Gamma      0.713
+                             Percent Tied          0.6  Tau-a      0.341
+                             Pairs                1519  c          0.854
+
+                                                   The Jenner System            04:26 Wednesday, December 30, 2026     4
+
+                                                 The LOGISTIC Procedure
+
+                                                   Model Information             
+
+                                      Data Set                   WORK.TRAIN      
+                                      Response Variable          default_time    
+                                      Number of Response Levels  2               
+                                      Model                      binary logit    
+                                      Optimization Technique     Fisher's scoring
+
+
+                                           Number of Observations Read     80
+                                           Number of Observations Used     80
+
+
+                                                    Response Profile        
+
+                                            Ordered                    Total
+                                              Value  default_time  Frequency
+
+                                                  1             1         31
+                                                  2             0         49
+
+                                         Probability modeled is default_time=1.
+
+
+                                              Stepwise Selection Procedure
+
+
+                                              Step  0. Intercept entered:
+
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                   -2 Log L = 106.819
+
+
+                                               Residual Chi-Square Test   
+
+                                             Chi-Square     DF  Pr > ChiSq
+                                             ----------  -----  ----------
+                                                33.3327     15      0.0042
+
+
+                                           Step  1. Effect LTV_time entered:
+
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                  Model Fit Statistics      
+
+                                                                   Intercept
+                                                       Intercept         and
+                                            Criterion       Only  Covariates
+                                            ---------  ---------  ----------
+                                            AIC          108.819      77.165
+                                            SC           111.201      81.929
+                                            -2 Log L     106.819      73.165
+
+
+                                        Testing Global Null Hypothesis: BETA=0     
+
+                                    Test              Chi-Square     DF  Pr > ChiSq
+                                    ----------------  ----------  -----  ----------
+                                    Likelihood Ratio     33.6540      1      <.0001
+                                    Score                28.4590      1      <.0001
+                                    Wald                 19.8966      1      <.0001
+
+
+                                               Residual Chi-Square Test   
+
+                                             Chi-Square     DF  Pr > ChiSq
+                                             ----------  -----  ----------
+                                                 8.1117     14      0.8834
+
+
+                                 NOTE: No effects for the model in Step 1 are removed.
+
+
+                NOTE: No (additional) effects met the 0.05 significance level for entry into the model.
+
+
+                                             Summary of Stepwise Selection                       
+
+                                  Effect               Number       Score        Wald
+                       Step  Entered   Removed     DF      In  Chi-Square  Chi-Square  Pr > ChiSq
+                      -----  --------  -------  -----  ------  ----------  ----------  ----------
+                          1  LTV_time               1       1     28.4590                  <.0001
+
+
+                                        Analysis of Maximum Likelihood Estimates          
+
+                                                          Standard        Wald            
+                              Parameter     DF  Estimate     Error  Chi-Square  Pr > ChiSq
+                              ---------  -----  --------  --------  ----------  ----------
+                              Intercept      1  -12.5029    2.7679     20.4040      <.0001
+                              LTV_time       1    0.1328    0.0298     19.8966      <.0001
+
+
+                                                 Odds Ratio Estimates         
+
+                                                      Point      95% Wald
+                                         Effect    Estimate  Confidence Limits
+                                         --------  --------  --------  -------
+                                         LTV_time     1.142     1.077    1.211
+
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant   85.1  Somers' D  0.708
+                             Percent Discordant   14.3  Gamma      0.713
+                             Percent Tied          0.6  Tau-a      0.341
+                             Pairs                1519  c          0.854
+
+                                                   The Jenner System            04:26 Wednesday, December 30, 2026     5
+
+                                                 The LOGISTIC Procedure
+
+                                                   Model Information             
+
+                                      Data Set                   WORK.TRAIN      
+                                      Response Variable          default_time    
+                                      Number of Response Levels  2               
+                                      Model                      binary probit   
+                                      Optimization Technique     Fisher's scoring
+
+
+                                           Number of Observations Read     80
+                                           Number of Observations Used     80
+
+
+                                                    Response Profile        
+
+                                            Ordered                    Total
+                                              Value  default_time  Frequency
+
+                                                  1             1         31
+                                                  2             0         49
+
+                                         Probability modeled is default_time=1.
+
+
+                                              Stepwise Selection Procedure
+
+
+                                              Step  0. Intercept entered:
+
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                   -2 Log L = 106.819
+
+
+                                               Residual Chi-Square Test   
+
+                                             Chi-Square     DF  Pr > ChiSq
+                                             ----------  -----  ----------
+                                                33.3327     15      0.0042
+
+
+                                           Step  1. Effect LTV_time entered:
+
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                  Model Fit Statistics      
+
+                                                                   Intercept
+                                                       Intercept         and
+                                            Criterion       Only  Covariates
+                                            ---------  ---------  ----------
+                                            AIC          108.819      76.499
+                                            SC           111.201      81.263
+                                            -2 Log L     106.819      72.499
+
+
+                                        Testing Global Null Hypothesis: BETA=0     
+
+                                    Test              Chi-Square     DF  Pr > ChiSq
+                                    ----------------  ----------  -----  ----------
+                                    Likelihood Ratio     34.3200      1      <.0001
+                                    Score                28.4590      1      <.0001
+                                    Wald                 24.5513      1      <.0001
+
+
+                                               Residual Chi-Square Test   
+
+                                             Chi-Square     DF  Pr > ChiSq
+                                             ----------  -----  ----------
+                                                 7.5869     14      0.9097
+
+
+                                 NOTE: No effects for the model in Step 1 are removed.
+
+
+                NOTE: No (additional) effects met the 0.05 significance level for entry into the model.
+
+
+                                             Summary of Stepwise Selection                       
+
+                                  Effect               Number       Score        Wald
+                       Step  Entered   Removed     DF      In  Chi-Square  Chi-Square  Pr > ChiSq
+                      -----  --------  -------  -----  ------  ----------  ----------  ----------
+                          1  LTV_time               1       1     28.4590                  <.0001
+
+
+                                        Analysis of Maximum Likelihood Estimates          
+
+                                                          Standard        Wald            
+                              Parameter     DF  Estimate     Error  Chi-Square  Pr > ChiSq
+                              ---------  -----  --------  --------  ----------  ----------
+                              Intercept      1   -7.5595    1.5000     25.3979      <.0001
+                              LTV_time       1    0.0803    0.0162     24.5513      <.0001
+
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant   85.1  Somers' D  0.708
+                             Percent Discordant   14.3  Gamma      0.713
+                             Percent Tied          0.6  Tau-a      0.341
+                             Pairs                1519  c          0.854
+
+                                                   The Jenner System            04:26 Wednesday, December 30, 2026     6
+
+
+                                                   The PLM Procedure
+
+
+
+                                                   Store Information                                                   
+
+Item Store         WORK.MODEL_LINEAR                                                                                   
+Created By         PROC REG                                                                                            
+Response Variable  default_time                                                                                        
+Link Function      Identity                                                                                            
+Distribution       normal                                                                                              
+Model Effects      Intercept mat_time balance_time LTV_time interest_rate_time hpi_time gdp_time uer_time REtype_CO_ori
+
+
+                                                   The Jenner System            04:26 Wednesday, December 30, 2026     7
+
+
+                                                   The PLM Procedure
+
+
+
+                                                   Store Information                                                   
+
+Item Store         WORK.MODEL_LINEAR                                                                                   
+Created By         PROC REG                                                                                            
+Response Variable  default_time                                                                                        
+Link Function      Identity                                                                                            
+Distribution       normal                                                                                              
+Model Effects      Intercept mat_time balance_time LTV_time interest_rate_time hpi_time gdp_time uer_time REtype_CO_ori
+
+
+                                                   The Jenner System            04:26 Wednesday, December 30, 2026     8
+
+
+                                                   The PLM Procedure
+
+
+
+                                                     Store Information                                                     
+
+Item Store             WORK.MODEL_CLOGLOG                                                                                  
+Data Set Created From  WORK.TRAIN                                                                                          
+Created By             PROC LOGISTIC                                                                                       
+Date Created           30DEC26:04:26:35                                                                                    
+Response Variable      default_time                                                                                        
+Link Function          Complementary log-log                                                                               
+Distribution           Binary                                                                                              
+Class Variable         default_time                                                                                        
+Model Effects          Intercept mat_time balance_time LTV_time interest_rate_time hpi_time gdp_time uer_time REtype_CO_ori
+
+
+                                                   The Jenner System            04:26 Wednesday, December 30, 2026     9
+
+
+                                                   The PLM Procedure
+
+
+
+                                                     Store Information                                                     
+
+Item Store             WORK.MODEL_LOGISTIC                                                                                 
+Data Set Created From  WORK.TRAIN                                                                                          
+Created By             PROC LOGISTIC                                                                                       
+Date Created           30DEC26:04:26:35                                                                                    
+Response Variable      default_time                                                                                        
+Link Function          Logit                                                                                               
+Distribution           Binary                                                                                              
+Class Variable         default_time                                                                                        
+Model Effects          Intercept mat_time balance_time LTV_time interest_rate_time hpi_time gdp_time uer_time REtype_CO_ori
+
+
+                                                   The Jenner System            04:26 Wednesday, December 30, 2026    10
+
+
+                                                   The PLM Procedure
+
+
+
+                                                     Store Information                                                     
+
+Item Store             WORK.MODEL_PROBIT                                                                                   
+Data Set Created From  WORK.TRAIN                                                                                          
+Created By             PROC LOGISTIC                                                                                       
+Date Created           30DEC26:04:26:35                                                                                    
+Response Variable      default_time                                                                                        
+Link Function          Probit                                                                                              
+Distribution           Binary                                                                                              
+Class Variable         default_time                                                                                        
+Model Effects          Intercept mat_time balance_time LTV_time interest_rate_time hpi_time gdp_time uer_time REtype_CO_ori
+
+

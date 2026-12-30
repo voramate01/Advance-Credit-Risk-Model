@@ -1,0 +1,1 @@
+{"bundle":"t003_pd_fit_and_score","source_file":"PD.sas","source_blob_sha":"d26e9ff702490fad30b326cf890de05cfaae216b","source_commit":"c426253fa4f80ed38864bf85253ee45986dfc541","notes":"PD.sas split, stepwise linear/cloglog/logistic/probit fits and PLM scoring on mock panel with a synthetic default signal."}

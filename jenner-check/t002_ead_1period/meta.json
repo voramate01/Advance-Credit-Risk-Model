@@ -1,0 +1,1 @@
+{"bundle":"t002_ead_1period","source_file":"EAD.sas","source_blob_sha":"1069a344f0eb6329a52bf1c3360ff7c771bfa159","source_commit":"c426253fa4f80ed38864bf85253ee45986dfc541","notes":"EAD.sas 1-period-prior section (lag construction, CCF/CEQ/LCF/UACF, floors, caps, transforms, surveyselect split) on mock panel; libname path set to empty."}

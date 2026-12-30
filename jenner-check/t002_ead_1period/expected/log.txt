@@ -1,0 +1,264 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* mock mortgage panel (24 loans x 4 periods) standing in for the private d.mortgage2 table */
+4          libname d '';
+NOTE: Libref D was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_3d93991010354a2286d2a6885e318152
+5          /* mock mortgage panel: 24 loans x 4 periods, shaped like the columns the scripts read */
+6          data d.mortgage2;
+7            do id=1 to 24;
+8              re_co = (mod(id,5)=0); re_pu = (mod(id,7)=0); re_sf = (mod(id,2)=0);
+9              inv = (mod(id,6)=0);
+10             fico = 560 + mod(id*37,220);
+11             ltv0 = 60 + mod(id*13,45);
+12             rate0 = 3 + mod(id*7,50)/10;
+13             bal0 = 100000 + mod(id*41113,900000);
+14             hpi0 = 90 + mod(id,10);
+15             do time=1 to 4;
+16               mat_time = 20 + time + mod(id,9);
+17               balance_time = bal0 * (1 - 0.02*time) + mod(id*time*977,5000);
+18               LTV_time = ltv0 + 3*time - mod(id,4);
+19               interest_rate_time = rate0 + 0.1*time;
+20               hpi_time = hpi0 + 2*time;
+21               gdp_time = 1.5 + 0.3*time - mod(id,3)/10;
+22               uer_time = 5 + 0.4*time + mod(id,4)/10;
+23               REtype_CO_orig_time = re_co;
+24               REtype_PU_orig_time = re_pu;
+25               REtype_SF_orig_time = re_sf;
+26               investor_orig_time = inv;
+27               balance_orig_time = bal0;
+28               FICO_orig_time = fico;
+29               LTV_orig_time = ltv0;
+30               Interest_Rate_orig_time = rate0;
+31               hpi_orig_time = hpi0;
+32               spx_index = 1000 + 25*time + mod(id,5);
+33               spx_index_lag1 = spx_index - 20; spx_index_lag2 = spx_index - 41; spx_index_lag3 = spx_index - 58;
+34               vix_index = 15 + time + mod(id,4);
+35               vix_index_lag1 = vix_index - 1; vix_index_lag2 = vix_index - 3; vix_index_lag3 = vix_index - 2;
+36               cpi_index = 200 + 2*time + mod(id,3)/5;
+37               cpi_index_lag1 = cpi_index - 1.5; cpi_index_lag2 = cpi_index - 2.8; cpi_index_lag3 = cpi_index - 4.4;
+38               fed_funds_rate = 1 + 0.25*time + mod(id,3)/20;
+39               fed_funds_rate_lag1 = fed_funds_rate - 0.2; fed_funds_rate_lag2 = fed_funds_rate - 0.5; fed_funds_rate_lag3 = fed_funds_rate - 0.6;
+40               ism = 50 + time + mod(id,5)/2;
+41               ism_lag1 = ism - 0.8; ism_lag2 = ism - 1.9; ism_lag3 = ism - 3.1;
+42               cpr = 5 + mod(id*time,7)/3;
+43               cpr_lag1 = cpr - 0.4; cpr_lag2 = cpr - 0.5; cpr_lag3 = cpr - 1.2;
+44               default_time = ((LTV_time + 4*mod(id*7+time*3,11) + 0.5*(uer_time-5)*10) > 118);
+45               output;
+46             end;
+47           end;
+48           drop re_co re_pu re_sf inv fico ltv0 rate0 bal0 hpi0;
+49         run;
+
+NOTE: The data set D.MORTGAGE2 has 96 observations and 43 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+50
+51         libname d '';
+NOTE: Libref D was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_3d93991010354a2286d2a6885e318152
+52
+53         data mortgage;
+54         set d.mortgage2;
+55         run;
+
+NOTE: There were 96 observations read from the data set D.MORTGAGE2.
+NOTE: The data set WORK.MORTGAGE has 96 observations and 43 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+56         /******************************************************Data preparation ********************************************************/
+57
+58         proc sort data=mortgage; by id; run;
+NOTE: There were 96 observations read from the data set WORK.MORTGAGE.
+NOTE: The data set WORK.MORTGAGE has 96 observations and 43 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+59
+60         data mortgage(drop=i count);
+61         	set mortgage;
+62         	by id;
+63         	/* create lagged variables */
+64         	array x(*) lag1-lag4;
+65         	lag1=lag1(balance_time);
+66         	lag2=lag2(balance_time);
+67         	lag3=lag3(balance_time);
+68         	lag4=lag4(balance_time);
+69
+70         	/* reset count at the start of each new by-group */
+71         	if first.id then count=1;
+72
+73         	/* assign missing values to first observation of a by-group */
+74         	do i=count to dim(x);
+75         		x(i)=.;
+76         	end;
+77         	count+1;
+78         run;
+
+NOTE: There were 96 observations read from the data set WORK.MORTGAGE.
+NOTE: The data set WORK.MORTGAGE has 96 observations and 47 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+79
+80         /*****************************************************************************************************************************/
+81         /*1 period prior to the event of default*/
+82
+83         data mortgage1(where=(drawn ne . and limit ne . and exposure ne . and exposure ne 0));
+84         	set mortgage;
+85
+86         	/*Definitions*/
+87         	drawn=lag1;
+88         	limit=balance_orig_time;
+89         	exposure=balance_time;
+90
+91         	/*Caps for exposure and draw*/
+92         	if exposure>limit then exposure=limit;
+93         	if drawn>limit then drawn=limit;
+94
+95         	/*Conversion measures*/
+96         	if drawn=limit then CCF=0;
+97         	else CCF=(exposure-drawn)/(limit-drawn);
+98
+99         	if limit=0 then CEQ=0;
+100        	else CEQ=(exposure-drawn)/limit;
+101
+102        	if limit=0 then LCF=0;
+103        	else LCF=exposure/limit;
+104
+105        	if drawn=0 then UACF=0;
+106        	else UACF=exposure/drawn;
+107        run;
+NOTE: Missing values were generated as a result of performing an operation on missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      24 at 97:20   24 at 97:27   24 at 97:34   24 at 100:20   24 at 100:27   24 at 106:20
+
+NOTE: There were 96 observations read from the data set WORK.MORTGAGE.
+NOTE: The data set WORK.MORTGAGE1 has 72 observations and 54 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+108
+109        proc means  p1 p50 p99;
+110        	var CCF CEQ LCF UACF;
+111        run;
+NOTE: There were 72 observations read from the data set WORK.MORTGAGE1.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+112
+113        data mortgage2;
+114        	set mortgage1;
+115
+116        	/* Floors*/
+117        	if CCF<=-2.0375447 then CCF=-2.0375447;
+118        	if CEQ<=-0.0236966 then CEQ=-0.0236966;
+119        	if LCF<=0.4036357 then LCF=0.4036357;
+120        	if UACF<=0.9487103 then UACF=0.9487103;
+121
+122        	/*Caps*/
+123        	if CCF>=0 then CCF=0;
+124        	if CEQ>=0 then CEQ=0;
+125        	if LCF>=0.9999999 then LCF=0.9999999;
+126        	if UACF>=1 then UACF=1;
+127
+128        	/*Transformations */
+129        	CCF_t=-log(1-CCF);
+130        	CEQ_t=log((1+CEQ)/(1-CEQ));
+131        	LCF_t=log(LCF/(1-LCF));
+132        	UACF_t=log(UACF);
+133
+134        run;
+
+NOTE: There were 72 observations read from the data set WORK.MORTGAGE1.
+NOTE: The data set WORK.MORTGAGE2 has 72 observations and 58 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+135
+136        proc means data=mortgage2(where=(default_time=1));
+137        	var CCF CEQ LCF UACF CCF_t CEQ_t LCF_t UACF_t;
+138        run;
+NOTE: There were 33 observations read from the data set WORK.MORTGAGE2.
+      WHERE default_time=1;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+139
+140        /*find time to maturity*/
+141        data mortgage2;
+142        	set mortgage2;
+143        	time_to_maturity= mat_time -time;
+144        run;
+
+NOTE: There were 72 observations read from the data set WORK.MORTGAGE2.
+NOTE: The data set WORK.MORTGAGE2 has 72 observations and 59 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+145
+146        /* Creates training and testing samples */
+147
+148        proc surveyselect data=mortgage2 samprate=0.8 outall seed=12345 out=mortgage3;
+149        samplingunit id;
+150        run;
+NOTE: The data set WORK.MORTGAGE3 has 72 observations and 61 variables.
+NOTE: PROCEDURE SURVEYSELECT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+151
+152        /*train*/
+153        data train_1period;
+154        set mortgage3;
+155        where selected=1;
+156        run;
+
+NOTE: There were 60 observations read from the data set WORK.MORTGAGE3.
+      WHERE selected=1;
+NOTE: The data set WORK.TRAIN_1PERIOD has 60 observations and 61 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+157        /*test*/
+158        data test_1period;
+159        set mortgage3;
+160        where selected=0;
+161        run;
+
+NOTE: There were 12 observations read from the data set WORK.MORTGAGE3.
+      WHERE selected=0;
+NOTE: The data set WORK.TEST_1PERIOD has 12 observations and 61 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+162
+163        /*****************************************************************************************************************************/
